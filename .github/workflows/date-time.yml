@@ -1,0 +1,41 @@
+name: Data e Hora
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Executa diariamente à meia-noite
+  workflow_dispatch:
+    inputs:
+      timezone:
+        description: 'Fuso horário (ex: America/Sao_Paulo)'
+        required: true
+        default: 'America/Sao_Paulo'
+        type: 'string'
+      datetime_format:
+        description: 'Formato de data e hora'
+        required: false
+        default: 'YYYY-MM-DD HH:mm:ss'
+        type: 'string'
+      date_format:
+        description: 'Formato de data'
+        required: false
+        default: 'YYYY-MM-DD'
+        type: 'string'
+      time_format:
+        description: 'Formato de hora'
+        required: false
+        default: 'HH:mm:ss'
+        type: 'string'
+      custom_message:
+        description: 'Mensagem personalizada para fuso horário inválido'
+        required: false
+        default: 'Insira um fuso horário válido no formato Continent/City.'
+        type: 'string'
+jobs:
+  display-date-time:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exibir Data e Hora
+        run: |
+          TIMEZONE="${{ github.event.inputs.timezone }}"
+          CURRENT_DATE_TIME=$(TZ="$TIMEZONE" date +"%Y-%m-%d %H:%M:%S")
+          echo "Data e Hora atual em $TIMEZONE: $CURRENT_DATE_TIME"
